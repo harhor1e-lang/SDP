@@ -1,7 +1,9 @@
 /* Arabic Iraqi palette, structured service hub; content is hidden until its button is selected */
-body.sdp-button-sections main>section[id]{display:none!important}
-body.sdp-button-sections main>section[id].sdp-section-picked{display:block!important}
-body.sdp-button-sections main>section[id] .sdp-section-back{display:inline-flex;align-items:center;gap:8px;margin:0 0 20px;padding:12px 17px;border-radius:15px;border:1px solid rgba(248,247,242,.22);background:linear-gradient(115deg,#ce1126,#101b2b 55%,#078930);color:#fff;font-weight:800;box-shadow:0 8px 24px #0004}
+body.sdp-button-sections section[id]:not(.hero-stage):not(#v7-launch):not(.v7-page){display:none!important}
+body.sdp-button-sections section[id].sdp-section-picked{display:block!important}
+body.sdp-button-sections .v7-page{display:none!important}
+body.sdp-button-sections .v7-page.active{display:block!important}
+body.sdp-button-sections section[id].sdp-section-picked .sdp-section-back{display:inline-flex;align-items:center;gap:8px;margin:0 0 20px;padding:12px 17px;border-radius:15px;border:1px solid rgba(248,247,242,.22);background:linear-gradient(115deg,#ce1126,#101b2b 55%,#078930);color:#fff;font-weight:800;box-shadow:0 8px 24px #0004}
 .sdp-sections-hub{display:grid;gap:22px;margin-top:24px;text-align:right}
 .sdp-hub-group{padding:clamp(14px,3vw,26px);border:1px solid rgba(248,247,242,.13);border-radius:26px;background:linear-gradient(145deg,rgba(16,34,53,.9),rgba(7,13,22,.94));box-shadow:0 18px 45px #0003}
 .sdp-hub-group h3{font-size:clamp(17px,3vw,24px);font-weight:900;color:#f7f0d9;margin:0 0 16px;padding-bottom:12px;border-bottom:1px solid rgba(206,17,38,.45)}
