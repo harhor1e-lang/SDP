@@ -1,0 +1,106 @@
+/* Iraqi modern visual layer — UI only. Existing data, auth, storage and application logic remain untouched. */
+@import url('https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Noto+Kufi+Arabic:wght@400;500;600;700;800&display=swap');
+:root{
+ --iraq-red:#ce1126;--iraq-red-glow:rgba(206,17,38,.28);
+ --iraq-green:#078930;--iraq-green-glow:rgba(7,137,48,.25);
+ --iraq-white:#f8f7f2;--iraq-black:#080b10;
+ --iraq-night:#080e18;--iraq-blue:#102338;--iraq-glass:rgba(12,20,32,.78);
+ --iraq-line:rgba(248,247,242,.13);--iraq-gold:#c8a96a;
+ --iraq-font:'IBM Plex Sans Arabic','Noto Kufi Arabic',sans-serif;
+ --iraq-title:'Noto Kufi Arabic','IBM Plex Sans Arabic',sans-serif;
+}
+html{scroll-behavior:smooth;scroll-padding-top:5rem}
+body,.dark body{font-family:var(--iraq-font)!important;background-color:var(--iraq-night)!important;color:var(--iraq-white)!important}
+.title-font,.hero-heading,.intro-title{font-family:var(--iraq-title)!important;letter-spacing:-.035em}
+body{
+ background-image:radial-gradient(ellipse at 12% 5%,rgba(206,17,38,.13),transparent 32%),
+ radial-gradient(ellipse at 86% 28%,rgba(7,137,48,.12),transparent 31%),
+ radial-gradient(ellipse at 50% 100%,rgba(255,255,255,.035),transparent 50%),
+ linear-gradient(155deg,#070b12 0%,#0b1725 48%,#080d15 100%)!important;
+}
+body:before{background-image:linear-gradient(rgba(248,247,242,.025) 1px,transparent 1px),linear-gradient(90deg,rgba(248,247,242,.025) 1px,transparent 1px)!important;background-size:68px 68px!important;opacity:.32!important}
+#particle-canvas{opacity:.24!important;mix-blend-mode:screen}
+#cursor-glow{background:radial-gradient(circle,rgba(206,17,38,.18),rgba(7,137,48,.10) 35%,transparent 70%)!important}
+.theme-panel,.v7-panel,.identity-panel{
+ background:linear-gradient(145deg,rgba(19,31,47,.9),rgba(7,13,22,.94))!important;
+ border:1px solid rgba(248,247,242,.12)!important;
+ box-shadow:0 24px 70px rgba(0,0,0,.34),inset 0 1px rgba(255,255,255,.07)!important;
+ backdrop-filter:blur(22px) saturate(125%)!important;border-radius:25px!important
+}
+.theme-panel:before{background:linear-gradient(90deg,transparent,var(--iraq-red),var(--iraq-white),var(--iraq-green),transparent)!important;opacity:.72!important}
+.theme-card,.v7-launch,.goal-card{
+ background:linear-gradient(145deg,rgba(255,255,255,.055),rgba(255,255,255,.018))!important;
+ border:1px solid var(--iraq-line)!important;box-shadow:0 12px 32px rgba(0,0,0,.2)!important;
+ transition:transform .42s cubic-bezier(.2,.75,.25,1),border-color .35s,box-shadow .35s,background .35s!important;
+}
+.theme-card:hover,.v7-launch:hover,.goal-card:hover{
+ border-color:rgba(248,247,242,.28)!important;box-shadow:0 18px 45px rgba(0,0,0,.34),0 0 24px rgba(206,17,38,.09)!important;
+ transform:translateY(-5px)!important
+}
+.gold-gradient-text,.hero-heading em{
+ background:linear-gradient(110deg,#fff 0%,#f2e9d9 35%,#d9b7b7 62%,#ef9aa5 78%,#e7eee4 100%)!important;
+ -webkit-background-clip:text!important;background-clip:text!important;-webkit-text-fill-color:transparent!important;
+ filter:drop-shadow(0 4px 18px rgba(206,17,38,.12))!important
+}
+.text-yellow-300,.text-yellow-400,.text-amber-300,.text-amber-100,.text-cyan-200,.text-cyan-300{color:#f2e9d9!important}
+.border-yellow-500\/40,.border-yellow-400\/50,.border-amber-400\/30,.border-amber-300\/50,.border-cyan-400\/30,.border-cyan-300\/30{border-color:rgba(248,247,242,.2)!important}
+.bg-yellow-500,.bg-amber-400{background-color:var(--iraq-red)!important}
+button,.v7-btn,.hero-primary{font-family:var(--iraq-font)!important}
+button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid #e7eee4!important;outline-offset:3px}
+button.tap-wave:after{background:linear-gradient(90deg,rgba(206,17,38,.4),rgba(7,137,48,.35))!important}
+.floating-command-dock{
+ background:rgba(7,13,22,.9)!important;border-color:rgba(248,247,242,.18)!important;
+ box-shadow:0 14px 45px rgba(0,0,0,.55),0 0 26px rgba(206,17,38,.08)!important
+}
+#cinematic-intro{background:radial-gradient(ellipse at center,rgba(16,35,56,.98),#05080d 72%)!important}
+.intro-orbit,.hero-ring,.seal-orbit{border-color:rgba(248,247,242,.17)!important}
+.intro-orbit-one,.ring-one,.seal-orbit-a{border-color:rgba(206,17,38,.65)!important}
+.intro-orbit-two,.ring-two,.seal-orbit-b{border-color:rgba(7,137,48,.6)!important}
+.intro-emblem,.hero-crest,.seal-letter{
+ border-color:rgba(248,247,242,.2)!important;
+ box-shadow:0 0 40px rgba(206,17,38,.14),0 0 70px rgba(7,137,48,.1),inset 0 0 25px rgba(255,255,255,.035)!important
+}
+.hero-stage{isolation:isolate;position:relative}
+.hero-stage:before{content:"";position:absolute;inset:4% 2% auto;height:65%;pointer-events:none;z-index:0;
+ background:radial-gradient(ellipse at 18% 30%,rgba(206,17,38,.16),transparent 34%),radial-gradient(ellipse at 78% 45%,rgba(7,137,48,.15),transparent 34%);filter:blur(24px)}
+.hero-shell{position:relative;z-index:1}
+.hero-badge,.hero-overline,.intro-kicker{color:#dfe8e1!important}
+.hero-live-dot{background:var(--iraq-green)!important;box-shadow:0 0 14px var(--iraq-green-glow)!important}
+.hero-visual{position:relative!important;isolation:isolate;perspective:1100px}
+.hero-visual:before{
+ content:"";position:absolute;z-index:-1;width:min(70%,330px);aspect-ratio:1;left:50%;top:50%;transform:translate(-50%,-50%) rotateX(62deg) rotateZ(-18deg);
+ border:1px solid rgba(248,247,242,.2);border-radius:50%;
+ box-shadow:0 0 0 24px rgba(248,247,242,.018),0 0 0 48px rgba(206,17,38,.035),0 0 55px rgba(7,137,48,.1);
+ animation:iraqOrbitFloat 16s ease-in-out infinite
+}
+.hero-visual:after{
+ content:"";position:absolute;z-index:-1;left:50%;top:50%;width:clamp(110px,24vw,210px);height:clamp(170px,36vw,300px);
+ transform:translate(-50%,-50%) rotate(-8deg);
+ background:linear-gradient(180deg,rgba(206,17,38,.92) 0 32%,rgba(248,247,242,.94) 32% 67%,rgba(7,137,48,.92) 67% 100%);
+ clip-path:polygon(42% 0,61% 8%,65% 20%,81% 27%,76% 39%,90% 48%,78% 57%,74% 69%,62% 75%,58% 88%,43% 100%,38% 84%,29% 73%,31% 61%,19% 54%,24% 43%,14% 33%,27% 24%,31% 12%);
+ opacity:.88;filter:drop-shadow(0 15px 34px rgba(0,0,0,.4));animation:iraqMapBreath 7s ease-in-out infinite
+}
+.hero-visual .hero-ring{transform-style:preserve-3d;box-shadow:0 0 28px rgba(206,17,38,.09),0 0 35px rgba(7,137,48,.08)}
+.hero-glass-card{background:linear-gradient(135deg,rgba(10,18,29,.86),rgba(18,32,47,.7))!important;border-color:rgba(248,247,242,.18)!important;backdrop-filter:blur(24px)!important}
+.hero-card-line{background:linear-gradient(90deg,var(--iraq-red),var(--iraq-white),var(--iraq-green))!important}
+.hero-float-chip{border-color:rgba(248,247,242,.17)!important;background:rgba(9,16,25,.86)!important}
+.hero-scroll-hint{color:rgba(248,247,242,.68)!important}
+.section-number,.kicker,.section-kicker{color:#d4b6b8!important}
+a{transition:color .25s ease}
+a:hover{color:#f2e9d9}
+section[id],main>section{scroll-margin-top:5rem}
+@supports(animation-timeline:view()){
+ main>section:not(.hero-stage),.v7-page{animation:iraqSectionReveal both;animation-timeline:view();animation-range:entry 0% entry 28%}
+}
+@keyframes iraqSectionReveal{from{opacity:.78;transform:translateY(22px)}to{opacity:1;transform:translateY(0)}}
+@keyframes iraqOrbitFloat{0%,100%{transform:translate(-50%,-50%) rotateX(62deg) rotateZ(-18deg)}50%{transform:translate(-50%,-53%) rotateX(65deg) rotateZ(-12deg)}}
+@keyframes iraqMapBreath{0%,100%{filter:drop-shadow(0 15px 34px rgba(0,0,0,.4));opacity:.82}50%{filter:drop-shadow(0 18px 42px rgba(206,17,38,.2)) drop-shadow(0 0 20px rgba(7,137,48,.13));opacity:.98}}
+@media(max-width:768px){
+ .hero-visual:before{width:76%;box-shadow:0 0 0 15px rgba(248,247,242,.018),0 0 0 30px rgba(206,17,38,.03)}
+ .hero-visual:after{width:clamp(95px,30vw,155px);height:clamp(145px,48vw,225px)}
+ .theme-panel,.identity-panel{border-radius:20px!important}
+ .floating-command-dock{max-width:calc(100vw - 20px)!important}
+}
+@media(prefers-reduced-motion:reduce){
+ *,*:before,*:after{animation-duration:.01ms!important;animation-iteration-count:1!important;scroll-behavior:auto!important;transition-duration:.01ms!important}
+}
