@@ -1,0 +1,46 @@
+/* Mobile-first, section-led school UI. Presentation only; no app/data selectors modified. */
+:root{--sdp-iq-red:#ce1126;--sdp-iq-white:#f8f7f2;--sdp-iq-black:#080b10;--sdp-iq-green:#078930;--sdp-iq-navy:#091827;--sdp-iq-panel:#102235}
+html,body{width:100%;max-width:100%;overflow-x:clip!important}
+body{min-width:0!important}
+body>*{max-width:100%}
+.hero-stage{width:min(100% - 24px,1320px)!important;max-width:1320px!important;margin-inline:auto!important;min-height:unset!important;padding:clamp(22px,5vw,70px) 0!important}
+.hero-shell{width:100%!important;min-width:0!important;grid-template-columns:minmax(0,1fr) minmax(0,.88fr)!important;gap:clamp(18px,4vw,60px)!important;align-items:center!important;padding:clamp(20px,4vw,56px)!important;overflow:hidden!important}
+.hero-content{min-width:0!important}
+.hero-visual.sdp-flag-identity{min-width:0!important;min-height:clamp(300px,38vw,480px)!important;position:relative!important;display:grid!important;place-items:center!important;overflow:visible!important}
+.sdp-flag-orbit{position:absolute;left:50%;top:46%;width:min(94%,390px);aspect-ratio:1;border:1px solid rgba(248,247,242,.23);border-radius:50%;transform:translate(-50%,-50%) rotateX(62deg) rotateZ(var(--rot,0deg));pointer-events:none}
+.sdp-flag-orbit.orbit-0{--rot:14deg;width:82%;border-color:rgba(206,17,38,.45)}
+.sdp-flag-orbit.orbit-1{--rot:-28deg;width:105%;border-color:rgba(248,247,242,.22);border-style:dashed}
+.sdp-flag-orbit.orbit-2{--rot:54deg;width:125%;border-color:rgba(7,137,48,.34)}
+.sdp-iraq-flag-map{position:relative;z-index:2;width:clamp(145px,22vw,245px);height:clamp(180px,29vw,300px);background:linear-gradient(to bottom,var(--sdp-iq-red) 0 33.33%,var(--sdp-iq-white) 33.33% 66.66%,var(--sdp-iq-black) 66.66% 100%);-webkit-mask:url('./iraq-map-reference.svg') center/contain no-repeat;mask:url('./iraq-map-reference.svg') center/contain no-repeat;filter:drop-shadow(0 18px 30px rgba(0,0,0,.45));animation:sdp-map-float 7s ease-in-out infinite}
+@keyframes sdp-map-float{0%,100%{transform:translateY(0)}50%{transform:translateY(-8px)}}
+.hero-visual .iraq-school-authority{position:absolute!important;z-index:5;left:50%!important;right:auto!important;bottom:0!important;transform:translateX(-50%)!important;width:max-content!important;max-width:100%!important;text-align:center!important;margin:0!important;display:flex!important;flex-direction:column!important;gap:5px!important;padding:12px 20px!important}
+.hero-glass-card,.hero-crest,.hero-float-chip{display:none!important}
+.hero-shell:after{pointer-events:none}
+.hero-scroll-hint{margin-top:28px!important}
+#sdp-iraq-2222-nav{display:none!important}
+#sdp-iraq-2222-progress{position:fixed;inset:0 auto auto 0;height:3px;width:0;z-index:99999;background:linear-gradient(90deg,var(--sdp-iq-red),var(--sdp-iq-white),var(--sdp-iq-green));pointer-events:none}
+section[id]:not(.hero-stage){width:min(100% - 28px,1240px)!important;max-width:1240px!important;margin:clamp(22px,4.5vw,58px) auto!important;padding:clamp(18px,3.4vw,42px)!important;min-width:0!important;overflow:hidden!important;position:relative!important}
+section.sdp-content-chapter:after{content:"";position:absolute;top:0;right:clamp(18px,3vw,38px);width:54px;height:3px;border-radius:9px;background:linear-gradient(90deg,var(--sdp-iq-red),var(--sdp-iq-white),var(--sdp-iq-green));opacity:.9}
+section.sdp-content-chapter .sdp-section-heading{line-height:1.5!important;text-wrap:balance}
+section.sdp-content-chapter{opacity:1;transform:none;transition:opacity .55s ease,transform .55s ease}
+section.sdp-content-chapter:not(.sdp-section-visible){opacity:.97;transform:translateY(8px)}
+section.sdp-content-chapter .theme-card{min-width:0!important;max-width:100%!important}
+section.sdp-content-chapter img{max-width:100%!important;object-fit:contain}
+section.sdp-content-chapter .grid{grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr))}
+.floating-command-dock{max-width:calc(100vw - 20px)!important}
+@media(max-width:800px){
+ .hero-stage{width:calc(100% - 22px)!important;padding:22px 0!important}
+ .hero-shell{grid-template-columns:minmax(0,1fr)!important;gap:12px!important;padding:clamp(18px,5vw,28px)!important;text-align:center!important}
+ .hero-content{display:flex!important;flex-direction:column!important;align-items:center!important}
+ .hero-heading{font-size:clamp(2rem,9vw,3.3rem)!important}
+ .hero-meta{justify-content:center!important}
+ .hero-visual.sdp-flag-identity{min-height:310px!important;margin:10px auto 30px!important;width:min(100%,450px)!important}
+ .sdp-iraq-flag-map{width:clamp(135px,42vw,205px)!important;height:clamp(165px,53vw,250px)!important}
+ .sdp-flag-orbit.orbit-2{width:108%}
+ .hero-visual .iraq-school-authority{bottom:-18px!important;padding:10px 14px!important}
+ section[id]:not(.hero-stage){width:calc(100% - 20px)!important;margin:18px auto!important;padding:17px!important;border-radius:22px!important}
+ section[id] .flex{flex-wrap:wrap}
+ section[id] img{height:auto!important}
+}
+@media(max-width:380px){.hero-meta{gap:8px!important}.hero-visual.sdp-flag-identity{min-height:270px!important}.iraq-school-authority span{font-size:10px!important}}
+@media(prefers-reduced-motion:reduce){.sdp-iraq-flag-map{animation:none!important}section.sdp-content-chapter{opacity:1!important;transform:none!important;transition:none!important}}
