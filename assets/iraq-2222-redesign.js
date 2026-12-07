@@ -1,1 +1,33 @@
-(()=>{'use strict';const ready=()=>{if(document.getElementById('sdp-iraq-2222-nav'))return;const progress=document.createElement('div');progress.id='sdp-iraq-2222-progress';document.body.prepend(progress);const nav=document.createElement('nav');nav.id='sdp-iraq-2222-nav';nav.setAttribute('aria-label','تنقل أقسام المنصة');const sections=[...document.querySelectorAll('section[id]')].filter(s=>s.id!=='hero-stage');const title=s=>s.querySelector('h1,h2,h3')?.textContent?.trim().replace(/\s+/g,' ').slice(0,34)||s.getAttribute('aria-label')||s.id;sections.forEach(s=>{const a=document.createElement('a');a.href='#'+s.id;a.textContent=title(s);nav.append(a);});const hero=document.querySelector('.hero-stage');if(hero)hero.insertAdjacentElement('afterend',nav);else document.body.prepend(nav);const visual=document.querySelector('.hero-visual');if(visual){const map=document.createElement('img');map.src='./assets/iraq-map-reference.svg';map.alt='خريطة العراق';map.className='sdp-iraq-map-2222';map.style.cssText='position:absolute;width:clamp(110px,22vw,190px);height:auto;z-index:4;filter:drop-shadow(0 16px 28px rgba(0,0,0,.45));pointer-events:none';visual.style.position='relative';visual.append(map);for(let i=0;i<3;i++){const ring=document.createElement('span');ring.className='sdp-orbit-2222';ring.style.cssText='position:absolute;width:'+([68,83,98][i])+'%;aspect-ratio:1;border:1px solid rgba(217,189,112,'+([.36,.2,.12][i])+');border-radius:50%;transform:rotate('+([25,-35,70][i])+'deg) scaleY(.34);pointer-events:none;z-index:1';visual.append(ring);}}const authority=document.querySelector('.iraq-school-authority');if(authority)authority.innerHTML='<strong>وزارة التربية</strong><span>بغداد الرصافة الأولى — الشعب</span>';const reveal=[...document.querySelectorAll('section[id]:not(.hero-stage)')];reveal.forEach(s=>s.classList.add('sdp-reveal'));if('IntersectionObserver'in window){const io=new IntersectionObserver(entries=>entries.forEach(e=>{if(e.isIntersecting){e.target.classList.add('sdp-in');io.unobserve(e.target)}}),{threshold:.08});reveal.forEach(s=>io.observe(s));}else reveal.forEach(s=>s.classList.add('sdp-in'));const links=[...nav.querySelectorAll('a')];const spy=new IntersectionObserver(entries=>entries.forEach(e=>{if(e.isIntersecting)links.forEach(a=>a.classList.toggle('active',a.hash==='#'+e.target.id));}),{rootMargin:'-25% 0px -65% 0px'});sections.forEach(s=>spy.observe(s));const update=()=>{const max=document.documentElement.scrollHeight-innerHeight;progress.style.width=(max>0?scrollY/max*100:0)+'%'};addEventListener('scroll',update,{passive:true});update();};document.readyState==='loading'?document.addEventListener('DOMContentLoaded',ready,{once:true}):ready();})();
+(()=>{'use strict';
+function build(){
+ const visual=document.querySelector('.hero-visual');
+ if(visual&&!visual.dataset.sdpFlagOnly){
+   visual.dataset.sdpFlagOnly='1';
+   visual.replaceChildren();
+   visual.classList.add('sdp-flag-identity');
+   const rings=[0,1,2].map((n)=>{const r=document.createElement('span');r.className='sdp-flag-orbit orbit-'+n;visual.append(r);return r;});
+   const map=document.createElement('div');map.className='sdp-iraq-flag-map';map.setAttribute('role','img');map.setAttribute('aria-label','خريطة العراق بألوان العلم العراقي');visual.append(map);
+   const authority=document.createElement('div');authority.className='iraq-school-authority';authority.innerHTML='<strong>وزارة التربية</strong><span>بغداد الرصافة الأولى — الشعب</span>';visual.append(authority);
+ }
+ // Real page sections remain content-first. Remove the previous sticky link ribbon
+ // that visually looked like the whole website was only a row of navigation buttons.
+ const oldNav=document.getElementById('sdp-iraq-2222-nav');if(oldNav)oldNav.remove();
+ let progress=document.getElementById('sdp-iraq-2222-progress');
+ if(!progress){progress=document.createElement('div');progress.id='sdp-iraq-2222-progress';document.body.prepend(progress);}
+ const sections=[...document.querySelectorAll('body section[id]')].filter(s=>!s.classList.contains('hero-stage'));
+ sections.forEach((s,i)=>{
+   s.classList.add('sdp-content-chapter');
+   s.style.setProperty('--sdp-chapter-index',JSON.stringify(String(i+1).padStart(2,'0')));
+   const heading=s.querySelector('h1,h2,h3');
+   if(heading)heading.classList.add('sdp-section-heading');
+ });
+ const reveal=sections;
+ if('IntersectionObserver'in window){
+   const io=new IntersectionObserver(entries=>entries.forEach(e=>{if(e.isIntersecting){e.target.classList.add('sdp-section-visible');io.unobserve(e.target)}}),{threshold:.06});
+   reveal.forEach(s=>io.observe(s));
+ }else reveal.forEach(s=>s.classList.add('sdp-section-visible'));
+ const update=()=>{const max=document.documentElement.scrollHeight-innerHeight;progress.style.width=(max>0?Math.min(100,scrollY/max*100):0)+'%';};
+ addEventListener('scroll',update,{passive:true});addEventListener('resize',update);update();
+}
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',build,{once:true});else build();
+})();
