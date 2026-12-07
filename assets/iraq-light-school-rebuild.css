@@ -43,3 +43,15 @@ footer{background:#f0f4f1!important;color:var(--sdp-black)!important;border-top:
 .sdp-intro-sub{color:var(--sdp-muted)!important}.sdp-intro-enter{background:linear-gradient(100deg,var(--sdp-green),#096c37)!important;color:#fff!important;border:0!important;border-radius:16px!important}
 .sdp-intro-skip{color:var(--sdp-muted)!important}
 .sdp-public-section:not(.sdp-public-open){display:none!important}.sdp-public-section.sdp-public-open{display:block!important}
+
+/* Unified dashboard added after the legacy widgets are removed. */
+.sdp-light-hub{display:grid;gap:23px;margin-top:25px}.sdp-light-group{padding:clamp(14px,3vw,26px);border:1px solid var(--sdp-line);border-radius:25px;background:#ffffffd9;box-shadow:0 10px 30px rgba(24,35,45,.045)}
+.sdp-light-group>h3{font-size:clamp(17px,2.3vw,23px)!important;display:flex;align-items:center;gap:12px;margin:0 0 15px!important}
+.sdp-light-group>h3:before{content:"";width:5px;height:25px;border-radius:8px;background:linear-gradient(var(--sdp-red),var(--sdp-green))}
+.sdp-light-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.sdp-light-tile{display:grid!important;grid-template-columns:44px minmax(0,1fr) 18px!important;align-items:center!important;gap:11px!important;text-align:right!important;padding:15px!important;min-height:84px!important;border:1px solid var(--sdp-line)!important;border-radius:18px!important;background:#fff!important;color:var(--sdp-black)!important;box-shadow:0 7px 19px rgba(24,35,45,.05)!important}
+.sdp-light-mark{display:grid;place-items:center;width:44px;height:44px;border-radius:14px;background:linear-gradient(145deg,#f2f6f2,#fff);border:1px solid rgba(8,127,62,.13);color:var(--sdp-green);font-weight:900;font-size:17px}
+.sdp-light-copy{display:grid;gap:5px;min-width:0}.sdp-light-copy strong{font-size:13px;font-weight:900;color:var(--sdp-black)}.sdp-light-copy small{font-size:10px;line-height:1.7;color:var(--sdp-muted)}.sdp-light-chevron{color:var(--sdp-red);font-size:18px}
+.sdp-rebuild-hidden{display:none!important}.sdp-rebuild-current{display:block!important;animation:sdpLightPanel .32s ease both;scroll-margin-top:15px}.sdp-rebuild-back{position:relative!important;z-index:3}
+.sdp-light-hub[hidden]{display:none!important}
+@media(max-width:760px){.sdp-light-grid{grid-template-columns:1fr!important}.sdp-light-tile{min-height:72px!important;padding:12px!important}.sdp-light-group{padding:14px!important}}
