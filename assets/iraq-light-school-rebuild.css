@@ -33,3 +33,13 @@ footer{background:#f0f4f1!important;color:var(--sdp-black)!important;border-top:
 @media(max-width:760px){.sdp-hub-grid{grid-template-columns:1fr!important}.sdp-hub-button{min-height:74px!important;padding:13px!important}.hero-shell{border-radius:22px!important}.sdp-hub-group{padding:14px!important}}
 @media(hover:none){.sdp-hub-button:hover{transform:none!important}}
 @media(prefers-reduced-motion:reduce){*,*:before,*:after{animation-duration:.01ms!important;animation-iteration-count:1!important;scroll-behavior:auto!important;transition-duration:.01ms!important}}
+
+/* Brand scene: Iraq-shaped flag is the main hero mark; school emblem remains available in official footer. */
+.sdp-intro-card{background:rgba(255,255,255,.92)!important;color:var(--sdp-black)!important;border:1px solid var(--sdp-line)!important;box-shadow:0 30px 90px rgba(24,35,45,.14)!important;border-radius:30px!important}
+.sdp-intro-logo{display:none!important}
+.sdp-intro-card:before{content:"";display:block;width:clamp(105px,22vw,170px);height:clamp(125px,26vw,205px);margin:0 auto 14px;background:linear-gradient(to bottom,var(--sdp-red) 0 33.333%,#fff 33.333% 66.666%,var(--sdp-black) 66.666% 83.333%,var(--sdp-green) 83.333%);-webkit-mask:url('./iraq-map-reference.svg') center/contain no-repeat;mask:url('./iraq-map-reference.svg') center/contain no-repeat;filter:drop-shadow(0 12px 18px rgba(24,35,45,.13)}
+.sdp-intro-orbit{border-color:rgba(200,16,46,.22)!important;box-shadow:0 0 0 22px rgba(8,127,62,.025),0 0 0 45px rgba(200,16,46,.025)!important}
+.sdp-intro-school{color:var(--sdp-green)!important;font-weight:800!important}.sdp-intro-title{color:var(--sdp-black)!important}
+.sdp-intro-sub{color:var(--sdp-muted)!important}.sdp-intro-enter{background:linear-gradient(100deg,var(--sdp-green),#096c37)!important;color:#fff!important;border:0!important;border-radius:16px!important}
+.sdp-intro-skip{color:var(--sdp-muted)!important}
+.sdp-public-section:not(.sdp-public-open){display:none!important}.sdp-public-section.sdp-public-open{display:block!important}
