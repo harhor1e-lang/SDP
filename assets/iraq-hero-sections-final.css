@@ -1,0 +1,29 @@
+/* Final mobile cleanup: flag-only identity, organized content chapters, no sticky nav ribbon */
+.hero-stage .hero-visual.hero-flag-only-final{display:grid!important;position:relative!important;place-items:center!important;isolation:isolate!important;overflow:visible!important}
+.hero-stage .hero-visual.hero-flag-only-final>.sdp-flag-orbit{display:block!important;position:absolute!important;left:50%!important;top:46%!important;transform:translate(-50%,-50%) rotateX(62deg) rotateZ(var(--rot,0deg))!important}
+.hero-stage .hero-visual.hero-flag-only-final>.sdp-iraq-flag-map{display:block!important;position:relative!important;z-index:2!important;background:linear-gradient(to bottom,#ce1126 0 33.333%,#fff 33.333% 66.666%,#080b10 66.666% 83.333%,#078930 83.333% 100%)!important;-webkit-mask:url('./iraq-map-reference.svg') center/contain no-repeat!important;mask:url('./iraq-map-reference.svg') center/contain no-repeat!important}
+.hero-stage .hero-visual.hero-flag-only-final>.iraq-school-authority{display:flex!important;position:absolute!important;left:50%!important;right:auto!important;bottom:-28px!important;transform:translateX(-50%)!important;z-index:5!important}
+.hero-stage .hero-visual.hero-flag-only-final>*:not(.sdp-flag-orbit):not(.sdp-iraq-flag-map):not(.iraq-school-authority){display:none!important}
+.hero-stage .hero-visual.hero-flag-only-final:before,.hero-stage .hero-visual.hero-flag-only-final:after{content:none!important}
+.hero-stage .hero-shell{grid-template-columns:minmax(0,1fr) minmax(0,.8fr)!important;align-items:center!important}
+.hero-stage .hero-content{min-width:0!important}
+#sdp-iraq-2222-nav{display:none!important}
+#live-broadcast-banner[aria-live]{position:relative!important;top:auto!important;left:auto!important;right:auto!important}
+.floating-command-dock{position:fixed!important;top:auto!important;bottom:12px!important;left:50%!important;right:auto!important;transform:translateX(-50%)!important;width:max-content!important;max-width:calc(100vw - 24px)!important;display:flex!important;flex-wrap:wrap!important;justify-content:center!important;gap:8px!important;z-index:100!important;overflow:visible!important}
+.floating-command-dock>*{flex:0 1 auto!important;min-width:0!important;max-width:100%!important}
+body{overflow-x:clip!important;width:100%!important;max-width:100%!important}
+section.sdp-real-section{display:block!important;width:min(calc(100% - 28px),1240px)!important;max-width:1240px!important;margin:clamp(22px,4vw,54px) auto!important;padding:clamp(18px,3vw,38px)!important;clear:both!important;float:none!important;position:relative!important;overflow:visible!important;border-radius:26px!important}
+section.sdp-real-section .sdp-real-section-title{display:block!important;width:100%!important;margin:0 0 22px!important;padding:0 0 14px!important;border-bottom:1px solid rgba(248,247,242,.16)!important;line-height:1.55!important}
+section.sdp-real-section .grid{display:grid!important;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr))!important;gap:clamp(12px,2vw,22px)!important}
+section.sdp-real-section .theme-card,section.sdp-real-section article{min-width:0!important;max-width:100%!important}
+section.sdp-real-section img{max-width:100%!important;height:auto!important;object-fit:contain!important}
+@media(max-width:800px){
+ .hero-stage .hero-shell{grid-template-columns:minmax(0,1fr)!important;display:grid!important}
+ .hero-stage .hero-visual.hero-flag-only-final{width:min(100%,440px)!important;min-height:320px!important;margin:18px auto 40px!important}
+ .hero-stage .hero-visual.hero-flag-only-final>.sdp-iraq-flag-map{width:clamp(145px,46vw,210px)!important;height:clamp(180px,57vw,260px)!important}
+ .hero-stage .hero-visual.hero-flag-only-final>.sdp-flag-orbit.orbit-2{width:110%!important}
+ section.sdp-real-section{width:calc(100% - 20px)!important;margin:20px auto!important;padding:17px!important;border-radius:22px!important}
+ section.sdp-real-section .grid{grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr))!important}
+ .floating-command-dock{bottom:8px!important;max-width:calc(100vw - 16px)!important}
+}
+@media(prefers-reduced-motion:reduce){.hero-stage .sdp-iraq-flag-map{animation:none!important}}
