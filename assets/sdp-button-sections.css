@@ -1,0 +1,16 @@
+/* Arabic Iraqi palette, structured service hub; content is hidden until its button is selected */
+body.sdp-button-sections main>section[id]{display:none!important}
+body.sdp-button-sections main>section[id].sdp-section-picked{display:block!important}
+body.sdp-button-sections main>section[id] .sdp-section-back{display:inline-flex;align-items:center;gap:8px;margin:0 0 20px;padding:12px 17px;border-radius:15px;border:1px solid rgba(248,247,242,.22);background:linear-gradient(115deg,#ce1126,#101b2b 55%,#078930);color:#fff;font-weight:800;box-shadow:0 8px 24px #0004}
+.sdp-sections-hub{display:grid;gap:22px;margin-top:24px;text-align:right}
+.sdp-hub-group{padding:clamp(14px,3vw,26px);border:1px solid rgba(248,247,242,.13);border-radius:26px;background:linear-gradient(145deg,rgba(16,34,53,.9),rgba(7,13,22,.94));box-shadow:0 18px 45px #0003}
+.sdp-hub-group h3{font-size:clamp(17px,3vw,24px);font-weight:900;color:#f7f0d9;margin:0 0 16px;padding-bottom:12px;border-bottom:1px solid rgba(206,17,38,.45)}
+.sdp-hub-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.sdp-hub-button{display:grid;grid-template-columns:48px minmax(0,1fr) 22px;align-items:center;gap:12px;text-align:right;min-height:86px;padding:14px;border:1px solid rgba(248,247,242,.15);border-radius:20px;background:linear-gradient(130deg,rgba(206,17,38,.14),rgba(16,35,54,.95) 48%,rgba(7,137,48,.12));color:#fff;transition:transform .22s,border-color .22s,box-shadow .22s}
+.sdp-hub-button:hover,.sdp-hub-button:focus-visible{transform:translateY(-3px);border-color:rgba(248,247,242,.55);box-shadow:0 14px 30px #0004;outline:none}
+.sdp-hub-icon{display:grid;place-items:center;width:46px;height:46px;border-radius:15px;background:linear-gradient(145deg,#ce1126,#172438 52%,#078930);border:1px solid #ffffff22;font-size:23px}
+.sdp-hub-text{display:grid;gap:5px;min-width:0}.sdp-hub-text strong{font-size:clamp(12px,2.3vw,16px);line-height:1.5}.sdp-hub-text small{font-size:11px;color:#bac7d4;line-height:1.6}
+.sdp-hub-arrow{color:#d9e4ed;font-size:18px}
+body.sdp-button-sections main>section[id].sdp-section-picked{width:min(calc(100% - 26px),1200px)!important;margin:18px auto 40px!important;padding:clamp(16px,3vw,34px)!important}
+body.sdp-button-sections #v7-launch{display:block!important}
+@media(max-width:540px){.sdp-hub-grid{grid-template-columns:minmax(0,1fr)}.sdp-hub-button{min-height:78px;padding:12px}.sdp-hub-group{border-radius:22px}}
