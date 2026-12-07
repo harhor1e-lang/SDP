@@ -29,7 +29,7 @@
  ];
  let hub=null,current=null;
  function hideAll(){
-  document.querySelectorAll('section[id]').forEach(s=>{
+  [...document.querySelectorAll('section[id]')].filter(s=>!s.parentElement.closest('section[id]')).forEach(s=>{
    if(s.id==='v7-launch')return;
    s.classList.add('sdp-rebuild-hidden');s.classList.remove('sdp-rebuild-current');
   });
@@ -74,7 +74,7 @@
   panel.appendChild(hub);
   hideAll();
   // Hide private/admin management panels from the public section dashboard; existing authenticated controls remain the only entry.
-  ['sd-private-management','admin-command-section','teacher-portal-section','school-operations-section','v6-digital-library-admin','v6-communication-admin'].forEach(id=>document.getElementById(id)?.classList.add('sdp-rebuild-hidden'));
+  // Leave all authenticated administration panels and their original permission gates untouched.
   const heroBtn=document.querySelector('.hero-primary');if(heroBtn){heroBtn.onclick=()=>launch.scrollIntoView({behavior:'smooth',block:'start'});heroBtn.textContent='دخول إلى أقسام المدرسة ←'}
  }
  function start(){build()}
