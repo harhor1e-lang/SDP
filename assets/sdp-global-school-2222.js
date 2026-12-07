@@ -32,7 +32,20 @@
   const launch=document.getElementById('v7-launch');if(!launch)return;
   const panel=launch.querySelector('.v7-panel');if(!panel)return;
   panel.querySelector('.sdp-sections-hub')?.remove();
-  const grid=panel.querySelector('.v7-launch-grid');if(!grid)return;
+  let grid=panel.querySelector('.v7-launch-grid');
+  if(!grid){grid=document.createElement('div');grid.className='v7-launch-grid';panel.appendChild(grid)}
+  if(!grid.children.length){
+   const actions=[
+    ['🎓','بوابة الطالب','الرابع · الخامس · السادس','students'],
+    ['🗓️','جدول الدروس الأسبوعي','جداول المراحل','timetable'],
+    ['🧮','الحاسبة الطلابية','أدوات الحساب','calculator'],
+    ['🖨️','مركز التقارير والطباعة','تقارير وملفات PDF','reports'],
+    ['✉️','مراسلة الإدارة بسرية','تواصل باحترام وخصوصية','contact'],
+    ['📢','تبليغات الإدارة','إعلانات المدرسة','admin'],
+    ['🧭','الإرشاد التربوي','إرشادات الطلبة','guidance']
+   ];
+   actions.forEach(([icon,title,sub,id])=>{const b=document.createElement('button');b.type='button';b.className='sdp-dashboard-tile';b.innerHTML='<span>'+icon+'</span><strong>'+title+'</strong><small>'+sub+'</small>';b.addEventListener('click',()=>{if(id==='admin'||id==='guidance'){if(typeof window.openPublicNoticeTab==='function')window.openPublicNoticeTab(id);else openPublic(id==='admin'?'notices-section':'guidance-public-section',title)}else if(typeof window.v7Open==='function')window.v7Open(id)});grid.appendChild(b)});
+  }
   grid.querySelectorAll('button').forEach(btn=>{btn.classList.add('sdp-dashboard-tile')});
   const group=document.createElement('div');group.className='sdp-global-dashboard';
   const sectionsWrap=document.createElement('div');sectionsWrap.className='sdp-global-section-grid';
