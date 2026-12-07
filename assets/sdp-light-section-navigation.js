@@ -7,6 +7,7 @@
    {title:'جدول الدروس الأسبوعي',sub:'اختيار المرحلة ومشاهدة الجدول',page:'timetable',mark:'ج'},
    {title:'الحاسبة الطلابية',sub:'الحسابات الدراسية',page:'calculator',mark:'ح'},
    {title:'التقارير والطباعة',sub:'مركز التقارير ونسخ PDF',page:'reports',mark:'ط'},
+   {title:'مركز التقارير المدرسية',sub:'الطباعة والتصدير من أدوات الموقع',section:'report-center-section',mark:'ت'},
    {title:'مراسلة الإدارة بسرية',sub:'استفسار أو مقترح خاص',page:'contact',mark:'ر'},
    {title:'ملخص الحضور',sub:'أداة حساب عامة وليست سجلاً رسمياً',section:'attendance-summary-section',mark:'ح'}
   ]},
@@ -15,7 +16,8 @@
    {title:'الأسئلة الشهرية والوزاريات',sub:'بنك الأسئلة حسب المرحلة',section:'question-bank-section',mark:'س'},
    {title:'المختبرات العلمية',sub:'حاسوب · فيزياء · كيمياء · أحياء',section:'labs-section',mark:'م'},
    {title:'موارد الطالب',sub:'المواد التعليمية حسب المرحلة',section:'student-portal-section',mark:'ع'},
-   {title:'الجدول المدرسي المعتمد',sub:'الملفات التي تعتمدها الإدارة',section:'school-timetable-section',mark:'و'}
+   {title:'الجدول المدرسي المعتمد',sub:'الملفات التي تعتمدها الإدارة',section:'school-timetable-section',mark:'و'},
+   {title:'التواصل المدرسي العام',sub:'المنشورات التي تعتمدها الإدارة',section:'school-communication-portal',mark:'ت'}
   ]},
   {name:'المدرسة والإدارة',items:[
    {title:'تبليغات الإدارة',sub:'الإعلانات الرسمية المنشورة',page:'admin-feed',mark:'إ'},
@@ -24,7 +26,8 @@
    {title:'الإدارة المدرسية',sub:'التعريف بقيادة المدرسة',section:'sd-school-leadership',mark:'د'},
    {title:'الأساتذة',sub:'الكادر التعليمي ومعلوماته المنشورة',section:'teachers-section',mark:'أ'},
    {title:'التقارير السنوية',sub:'تقارير المدرسة المنشورة',section:'annual-report-public',mark:'ت'},
-   {title:'معلومات المدرسة',sub:'التعريف وطرق التواصل الرسمية',section:'school-info-section',mark:'م'}
+   {title:'معلومات المدرسة',sub:'التعريف وطرق التواصل الرسمية',section:'school-info-section',mark:'م'},
+   {title:'دخول الإدارة والنشر',sub:'تسجيل المدير قبل أدوات النشر',action:'admin',mark:'إ'}
   ]}
  ];
  let hub=null,current=null;
@@ -67,7 +70,7 @@
    group.items.forEach(item=>{
     const b=document.createElement('button');b.type='button';b.className='sdp-light-tile';
     b.innerHTML='<span class="sdp-light-mark" aria-hidden="true">'+item.mark+'</span><span class="sdp-light-copy"><strong>'+item.title+'</strong><small>'+item.sub+'</small></span><span class="sdp-light-chevron" aria-hidden="true">↗</span>';
-    b.addEventListener('click',()=>item.page?openPage(item.page):openSection(item.section,item.title));grid.appendChild(b);
+    b.addEventListener('click',()=>{if(item.action==='admin'){if(typeof window.openPinModal==='function')window.openPinModal();else if(typeof window.openAdminLogin==='function')window.openAdminLogin();return}item.page?openPage(item.page):openSection(item.section,item.title)});grid.appendChild(b);
    });
    wrap.appendChild(grid);hub.appendChild(wrap);
   });
