@@ -1,0 +1,75 @@
+/* SALAH AL-DIN 2222 — complete visual skin, frontend-only */
+@import url('https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Noto+Kufi+Arabic:wght@400;500;600;700;800&display=swap');
+:root{--sdp-red:#ce1126;--sdp-green:#078930;--sdp-black:#071018;--sdp-white:#f8f7f2;--sdp-night:#071525;--sdp-blue:#102b46;--sdp-gold:#d9bd72;--sdp-ice:#d8e7ef;--sdp-border:rgba(235,243,248,.14);--sdp-panel:rgba(11,27,43,.88);--sdp-font:'IBM Plex Sans Arabic','Noto Kufi Arabic',Tahoma,sans-serif}
+html{scroll-behavior:smooth;scroll-padding-top:90px}
+body{font-family:var(--sdp-font)!important;background:radial-gradient(ellipse at 10% 0%,#17324d 0,transparent 38%),radial-gradient(ellipse at 90% 28%,#291b40 0,transparent 35%),linear-gradient(155deg,#06111f,#071525 48%,#090e19)!important;color:var(--sdp-white)!important;overflow-x:clip}
+body:before{content:"";position:fixed;inset:0;pointer-events:none;z-index:-1;background-image:linear-gradient(rgba(255,255,255,.018) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.018) 1px,transparent 1px);background-size:46px 46px;mask-image:linear-gradient(to bottom,#000,transparent 80%)}
+header,nav{background:rgba(5,15,27,.78)!important;border-color:var(--sdp-border)!important;backdrop-filter:blur(22px)!important}
+header{box-shadow:0 12px 40px #0003!important}
+button,a,[role=button]{-webkit-tap-highlight-color:transparent}
+button{font-family:var(--sdp-font)!important}
+.hero-stage{min-height:min(82vh,900px)!important;display:grid!important;align-items:center!important;padding-block:clamp(35px,7vw,90px)!important}
+.hero-shell{display:grid!important;grid-template-columns:minmax(0,1.1fr) minmax(280px,.9fr)!important;gap:clamp(25px,5vw,70px)!important;align-items:center!important}
+.hero-content{max-width:720px!important}
+.hero-badge{width:max-content;max-width:100%;border:1px solid #ffffff22!important;background:#0c1b2dcc!important;color:#e5d7a5!important;border-radius:99px!important;padding:10px 16px!important;letter-spacing:.02em!important}
+.hero-heading{font-size:clamp(38px,6.5vw,86px)!important;line-height:1.3!important;letter-spacing:-.04em!important;color:#f8f4e8!important;text-wrap:balance}
+.hero-heading span{background:linear-gradient(105deg,#fff8d6 0%,#d9bd72 40%,#ce1126 70%,#078930 100%)!important;background-clip:text!important;-webkit-background-clip:text!important;color:transparent!important}
+.hero-overline{color:#a8c6d8!important;font-size:clamp(14px,2vw,19px)!important}
+.hero-description{color:#d1dce6!important;max-width:620px!important;font-size:clamp(15px,1.7vw,19px)!important;line-height:2!important}
+.hero-primary{border:1px solid #ffffff35!important;border-radius:18px!important;background:linear-gradient(110deg,var(--sdp-red),#4b1828 45%,var(--sdp-green))!important;color:white!important;padding:18px 28px!important;box-shadow:0 14px 38px #0004,0 0 0 5px #ffffff05!important;transition:transform .25s,filter .25s!important}
+.hero-primary:hover{transform:translateY(-3px)!important;filter:brightness(1.12)!important}
+.hero-meta{color:#b7c6d2!important;gap:12px!important;flex-wrap:wrap}
+.hero-visual.hero-flag-only-final{width:min(100%,520px)!important;min-height:520px!important;margin:auto!important;position:relative!important;display:grid!important;place-items:center!important;overflow:visible!important;background:radial-gradient(ellipse,#15334b66,transparent 68%)!important}
+.hero-visual .sdp-flag-orbit{border:1px solid rgba(218,194,126,.48)!important;box-shadow:0 0 25px #d9bd7210!important;border-radius:50%!important;transform-style:preserve-3d!important}
+.hero-visual .orbit-0{width:80%!important;height:60%!important;transform:rotateX(66deg) rotateZ(-24deg)!important}
+.hero-visual .orbit-1{width:104%!important;height:75%!important;transform:rotateX(66deg) rotateZ(38deg)!important}
+.hero-visual .orbit-2{width:118%!important;height:92%!important;transform:rotateX(66deg) rotateZ(-60deg)!important;border-color:#ce112650!important}
+.hero-visual .sdp-iraq-flag-map{width:clamp(170px,25vw,275px)!important;height:clamp(205px,32vw,335px)!important;filter:drop-shadow(0 28px 28px #0008) drop-shadow(0 0 25px #d9bd7225)!important;animation:sdpMapFloat 7s ease-in-out infinite!important;background:linear-gradient(to bottom,#ce1126 0 33.333%,#f8f7f2 33.333% 66.666%,#071018 66.666% 83.333%,#078930 83.333% 100%)!important;-webkit-mask:url('./iraq-map-reference.svg') center/contain no-repeat!important;mask:url('./iraq-map-reference.svg') center/contain no-repeat!important}
+.iraq-school-authority{border:1px solid #ffffff24!important;background:linear-gradient(130deg,#071525f2,#13283af2 55%,#1a152cf2)!important;box-shadow:0 18px 50px #0005!important;border-radius:22px!important;padding:16px 24px!important;backdrop-filter:blur(20px)!important;text-align:center!important}
+.iraq-school-authority strong{font-size:clamp(18px,2.4vw,27px)!important;color:#fff!important}
+.iraq-school-authority span{color:#d9bd72!important;font-size:13px!important}
+@keyframes sdpMapFloat{0%,100%{transform:translateY(0) rotateY(-5deg)}50%{transform:translateY(-13px) rotateY(5deg)}}
+.hero-scroll-hint{color:#95a9b8!important}
+#v7-launch{margin:24px auto 60px!important;scroll-margin-top:95px}
+#v7-launch>.v7-panel{border:1px solid #ffffff1b!important;border-radius:30px!important;background:linear-gradient(145deg,#10243bdc,#071522f2)!important;padding:clamp(20px,4vw,42px)!important;box-shadow:0 30px 90px #0004!important;position:relative!important;overflow:hidden!important}
+#v7-launch>.v7-panel:before{content:"";position:absolute;inset:0 0 auto;height:3px;background:linear-gradient(90deg,var(--sdp-red),#f8f7f2,var(--sdp-green));opacity:.9}
+#v7-launch h2{font-family:'Noto Kufi Arabic',var(--sdp-font)!important;font-size:clamp(24px,4vw,42px)!important;color:#f5e9c4!important}
+#v7-launch .v7-launch-grid{display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:15px!important;margin-top:24px!important}
+#v7-launch .v7-launch-grid>button{min-height:130px!important;display:flex!important;flex-direction:column!important;align-items:flex-start!important;justify-content:center!important;gap:10px!important;text-align:right!important;border:1px solid #ffffff19!important;border-radius:22px!important;padding:20px!important;background:linear-gradient(145deg,#132e48,#0a1726 65%,#101c2b)!important;color:#f8f7f2!important;box-shadow:0 12px 30px #0002!important;transition:transform .24s,border-color .24s,background .24s!important}
+#v7-launch .v7-launch-grid>button:hover,#v7-launch .v7-launch-grid>button:focus-visible{transform:translateY(-5px)!important;border-color:#d9bd72a0!important;background:linear-gradient(145deg,#203e58,#0c1929 65%,#192b3c)!important;outline:2px solid #d9bd7240!important}
+#v7-launch .v7-launch-grid>button>span:first-child{font-size:28px!important}
+#v7-launch .v7-launch-grid>button small{color:#9fb4c5!important;font-size:12px!important;line-height:1.7!important}
+.sdp-sections-hub{display:grid!important;gap:25px!important;margin-top:28px!important}
+.sdp-hub-group{border:1px solid #ffffff15!important;border-radius:26px!important;background:linear-gradient(140deg,#10243bde,#081522f2)!important;box-shadow:0 20px 55px #0003!important}
+.sdp-hub-group h3{font-family:'Noto Kufi Arabic',var(--sdp-font)!important;color:#e8d59e!important}
+.sdp-hub-button{background:linear-gradient(130deg,#172f48,#0a1725 60%,#10281f)!important;border-color:#ffffff1c!important;border-radius:20px!important}
+.sdp-hub-icon{background:linear-gradient(145deg,#ce1126,#14263a 52%,#078930)!important}
+.sdp-content-chapter,.sdp-real-section,section.theme-panel,section.theme-card{border-color:#ffffff17!important;background:linear-gradient(145deg,rgba(15,34,53,.94),rgba(7,17,29,.96))!important;box-shadow:0 22px 60px #0003!important}
+.sdp-content-chapter h1,.sdp-content-chapter h2,.sdp-content-chapter h3,.sdp-real-section-title{font-family:'Noto Kufi Arabic',var(--sdp-font)!important;color:#f3e6bc!important}
+.sdp-content-chapter p,.sdp-real-section p{color:#c5d2dc}
+.theme-card,.theme-panel{border-color:#ffffff19!important}
+input,textarea,select{background:#071624!important;border:1px solid #ffffff24!important;color:#f8f7f2!important;border-radius:13px!important}
+input:focus,textarea:focus,select:focus{outline:2px solid #d9bd7277!important;border-color:#d9bd72!important}
+.floating-command-dock{background:#071525ed!important;border:1px solid #ffffff20!important;box-shadow:0 14px 42px #0006!important;backdrop-filter:blur(20px)!important;border-radius:22px!important}
+.floating-command-dock button{border-radius:14px!important}
+#sdp-iraq-2222-progress{background:linear-gradient(90deg,var(--sdp-red),#f8f7f2,var(--sdp-green))!important;height:3px!important;box-shadow:0 0 12px #ffffff25!important}
+.sdp-global-intro{position:fixed;inset:0;z-index:99999;display:grid;place-items:center;padding:22px;background:radial-gradient(ellipse at 50% 42%,#17334b 0,#071525 52%,#040a12 100%);transition:opacity .65s,visibility .65s}
+.sdp-global-intro.is-leaving{opacity:0;visibility:hidden;pointer-events:none}
+.sdp-intro-grid{position:absolute;inset:0;opacity:.18;background-image:linear-gradient(#fff1 1px,transparent 1px),linear-gradient(90deg,#fff1 1px,transparent 1px);background-size:42px 42px;mask-image:radial-gradient(ellipse,#000,transparent 75%)}
+.sdp-intro-card{position:relative;width:min(100%,640px);text-align:center;padding:clamp(25px,6vw,60px);border:1px solid #ffffff25;border-radius:36px;background:linear-gradient(145deg,#102740e8,#081522ef);box-shadow:0 30px 100px #0008;overflow:hidden}
+.sdp-intro-card:before{content:"";position:absolute;top:0;left:0;right:0;height:4px;background:linear-gradient(90deg,var(--sdp-red),var(--sdp-white),var(--sdp-green))}
+.sdp-intro-logo{width:clamp(100px,22vw,155px);aspect-ratio:1;object-fit:contain;margin:0 auto 20px;filter:drop-shadow(0 12px 28px #0007)}
+.sdp-intro-title{font:800 clamp(28px,6vw,54px)/1.4 'Noto Kufi Arabic',var(--sdp-font);color:#f5e8bd;margin:0}
+.sdp-intro-sub{color:#c6d7e4;font-size:clamp(14px,2.6vw,19px);line-height:2;margin:12px 0 24px}
+.sdp-intro-school{color:#d9bd72;font-size:13px;line-height:2}
+.sdp-intro-enter{margin-top:25px;border:1px solid #ffffff35;border-radius:18px;background:linear-gradient(110deg,var(--sdp-red),#24394c 50%,var(--sdp-green));padding:15px 28px;color:#fff;font-weight:800;cursor:pointer}
+.sdp-intro-skip{display:block;margin:16px auto 0;background:none;border:0;color:#a8bdce;text-decoration:underline;padding:8px;cursor:pointer}
+.sdp-intro-orbit{position:absolute;width:115%;height:55%;border:1px solid #d9bd7244;border-radius:50%;left:-8%;top:24%;transform:rotate(-25deg);pointer-events:none}
+.sdp-public-section{display:none!important}
+.sdp-public-section.sdp-public-open{display:block!important;animation:sdpSectionEnter .35s ease both}
+@keyframes sdpSectionEnter{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+.sdp-public-section .sdp-section-back{margin:0 0 20px;border:1px solid #ffffff2a;border-radius:14px;padding:12px 18px;background:linear-gradient(110deg,#ce1126,#152a3f 55%,#078930);color:#fff;font-weight:700}
+.sdp-nav-back-home{display:block;margin:20px auto 0;border:1px solid #ffffff2a;border-radius:15px;padding:12px 20px;background:#091a2b;color:#e9d9a7}
+@media(max-width:800px){.hero-shell{grid-template-columns:minmax(0,1fr)!important}.hero-stage{min-height:auto!important;padding-block:35px!important}.hero-content{text-align:center!important}.hero-badge{margin-inline:auto!important}.hero-actions{justify-content:center!important}.hero-meta{justify-content:center!important}.hero-visual.hero-flag-only-final{min-height:390px!important;width:min(100%,410px)!important;margin-block:10px 28px!important}.hero-visual .sdp-iraq-flag-map{width:clamp(155px,48vw,225px)!important;height:clamp(190px,60vw,275px)!important}.hero-visual .orbit-2{width:115%!important}#v7-launch .v7-launch-grid{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:10px!important}#v7-launch .v7-launch-grid>button{min-height:112px!important;padding:15px!important;border-radius:18px!important}}
+@media(max-width:450px){#v7-launch .v7-launch-grid{grid-template-columns:minmax(0,1fr)!important}.hero-heading{font-size:clamp(34px,10vw,48px)!important}.sdp-intro-card{border-radius:25px!important}.sdp-intro-logo{width:100px!important}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto!important}*,*:before,*:after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
