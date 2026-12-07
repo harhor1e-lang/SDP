@@ -1,0 +1,31 @@
+/* Critical viewport repair: fix broken horizontal layout without touching app logic/data */
+html{width:100%;max-width:100%;overflow-x:clip!important}
+body{width:100%;max-width:100%;min-width:0!important;overflow-x:clip!important;margin-inline:auto}
+*,*::before,*::after{box-sizing:border-box}
+main,header,footer,section,article,aside,.container,.max-w-screen-xl,.max-w-7xl,.max-w-6xl{max-width:100%;min-width:0}
+main>section,section[id]{width:min(100%,1200px);margin-inline:auto}
+img,svg,video,canvas,iframe{max-width:100%}
+.grid{min-width:0}
+.grid>*{min-width:0}
+.flex>*{min-width:0}
+pre,code{max-width:100%;white-space:pre-wrap;overflow-wrap:anywhere}
+#sdp-iraq-2222-nav{display:flex;gap:8px;max-width:100%;overflow-x:auto;padding:12px 14px;margin:10px auto;border:1px solid rgba(255,255,255,.12);border-radius:18px;background:rgba(7,18,31,.88);scrollbar-width:thin}
+#sdp-iraq-2222-nav a{flex:0 0 auto;max-width:220px;padding:9px 13px;border-radius:12px;color:#f8f7f2;font-size:12px;text-decoration:none;border:1px solid rgba(255,255,255,.1)}
+#sdp-iraq-2222-nav a.active{background:linear-gradient(110deg,#ce1126,#f8f7f2 52%,#078930);color:#101820;font-weight:800}
+#sdp-iraq-2222-progress{position:fixed;top:0;right:0;height:3px;width:0;z-index:99999;background:linear-gradient(90deg,#078930,#fff,#ce1126)}
+.sdp-iraq-map-2222{left:50%;top:50%;transform:translate(-50%,-50%);max-width:45%!important}
+.sdp-orbit-2222{left:50%;top:50%;transform-origin:center;translate:-50% -50%}
+.sdp-reveal{opacity:1;transform:none}
+.sdp-reveal:not(.sdp-in){opacity:.96}
+@media(max-width:767px){
+ html,body{width:100vw!important;max-width:100vw!important}
+ main{padding-inline:12px!important}
+ main>section,section[id]{width:100%!important;max-width:100%!important;margin-inline:0!important}
+ .hero-stage{width:100%!important;max-width:100vw!important;overflow:clip}
+ .hero-stage>*{min-width:0!important;max-width:100%!important}
+ .hero-visual{max-width:100%!important}
+ .quick-access,.v61-3d-grid{grid-template-columns:repeat(2,minmax(0,1fr))!important}
+ .floating-command-dock{left:8px!important;right:8px!important;width:auto!important;max-width:calc(100vw - 16px)!important}
+ table{display:block;max-width:100%;overflow-x:auto}
+}
+@media(prefers-reduced-motion:reduce){.sdp-reveal{opacity:1!important;transform:none!important}}
