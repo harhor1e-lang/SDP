@@ -34,7 +34,7 @@
  function hideAll(){
   [...document.querySelectorAll('section[id]')].filter(s=>!s.parentElement.closest('section[id]')).forEach(s=>{
    if(s.id==='v7-launch')return;
-   s.classList.add('sdp-rebuild-hidden');s.classList.remove('sdp-rebuild-current');
+   s.classList.add('sdp-rebuild-hidden');s.classList.remove('sdp-rebuild-current','sdp-public-open');
   });
   document.querySelectorAll('.sdp-rebuild-back').forEach(b=>b.remove());
  }
@@ -46,7 +46,7 @@
  }
  function openSection(id,title){
   const target=document.getElementById(id);if(!target)return;
-  hideAll();current=target;target.classList.remove('sdp-rebuild-hidden');target.classList.add('sdp-rebuild-current');
+  hideAll();current=target;target.classList.remove('sdp-rebuild-hidden');target.classList.add('sdp-rebuild-current','sdp-public-open');
   const back=document.createElement('button');back.type='button';back.className='sdp-rebuild-back sdp-section-back';back.textContent='← رجوع إلى أقسام المدرسة';back.addEventListener('click',backHome);target.prepend(back);
   if(hub)hub.hidden=true;target.scrollIntoView({behavior:'smooth',block:'start'});
  }
